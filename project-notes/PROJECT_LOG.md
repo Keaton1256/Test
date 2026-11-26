@@ -4,7 +4,8 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 **Team name:** Keaton Gammon
 **Startup name:** Sledpack
-**Live site link:** https://keaton1256.github.io/Test/
+**GitHub repository link:** https://github.com/Keaton1256/Test
+**Live website link:** https://keaton1256.github.io/Test/
 
 ---
 
@@ -12,7 +13,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 Copy this block for each session.
 
-### Session — [date] — driver: [first name]
+### Session — [date] — driver: Keaton
 
 - **Goal for this session:**
 - **Key prompts we gave Copilot** (paste the important ones):
