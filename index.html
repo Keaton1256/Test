@@ -3,86 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tut's Garden | Plant watering reminders</title>
-  <meta name="description" content="Keep your plants thriving with a simple, priority-first watering list.">
+  <meta name="description" content="Find your people and plan a safer snowmobile ride across Nova Scotia with Sledpack.">
+  <meta name="theme-color" content="#102e32">
+  <title>Sledpack | Find your next ride</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#garden" aria-label="Tut's Garden home">
-      <span class="brand-mark" aria-hidden="true">T</span>
-      <span>Tut's Garden</span>
+    <a class="brand" href="#home" aria-label="Sledpack home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Sledpack<span class="brand-period">.</span></span>
     </a>
-    <p class="header-note">A little ancient wisdom for your everyday jungle</p>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#home" data-page-link="home">Home</a>
+      <a href="#find" data-page-link="find">Find a ride</a>
+      <a href="#post" data-page-link="post">Post a ride</a>
+      <a href="#network" data-page-link="network">Why bigger is better</a>
+      <a href="#business" data-page-link="business">For businesses</a>
+    </nav>
   </header>
 
-  <main id="garden">
-    <section class="page-heading" aria-labelledby="page-title">
-      <p class="eyebrow">Your royal watering order</p>
-      <h1 id="page-title">Watering, sorted.</h1>
-      <p>See who needs a drink first, then keep every plant on its own rhythm.</p>
-    </section>
-
-    <section class="summary-bar" aria-label="Garden summary">
-      <div class="summary-message">
-        <span class="summary-seal" aria-hidden="true">&#10022;</span>
-        <p id="due-summary" aria-live="polite"></p>
-      </div>
-      <div class="summary-stat"><strong id="due-count">0</strong><span>need water</span></div>
-      <div class="summary-stat"><strong id="plant-count">0</strong><span>in your garden</span></div>
-    </section>
-
-    <div class="garden-layout">
-      <section class="plants-panel" aria-labelledby="plants-heading">
-        <div class="panel-heading">
-          <div>
-            <p class="section-kicker">The garden</p>
-            <h2 id="plants-heading">Your plants</h2>
+  <main id="app">
+    <noscript><p class="noscript">Sledpack needs JavaScript enabled to show rides and interactive features.</p></noscript>
+    <section class="page home-page" data-page="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Nova Scotia rides, better together</p>
+          <h1>Never ride<br><em>alone.</em></h1>
+          <p class="hero-text">Sledpack helps snowmobilers find and join planned group rides by region and skill level.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#find">Find a ride <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#post">Post a ride</a>
           </div>
-          <div class="filters" role="group" aria-label="Filter plants">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="due" aria-pressed="false">Need water</button>
-            <button type="button" data-filter="upcoming" aria-pressed="false">Upcoming</button>
-          </div>
+          <p class="hero-footnote"><span aria-hidden="true">✦</span> Find your crew across Nova Scotia</p>
         </div>
-        <div id="plant-list" class="plant-list" aria-live="polite"></div>
-        <p id="empty-message" class="empty-message" hidden></p>
+        <div class="hero-art" role="img" aria-label="Two modern backcountry snowmobiles riding across snowy Nova Scotia hills">
+          <div class="sun-disc"></div>
+          <div class="mountain mountain-back"></div>
+          <div class="mountain mountain-front"></div>
+          <div class="trail-line"></div>
+          <svg class="hero-sleds" viewBox="0 0 720 320" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="snowmobile">
+                <path class="sled-track" d="M82 187 Q84 178 98 178 L220 178 Q238 180 242 197 L238 215 Q232 226 216 226 L101 226 Q82 224 78 210 Z"/>
+                <path class="sled-treads" d="M96 188v27m15-29v31m16-31v31m16-31v31m16-31v31m16-31v31m16-31v31m16-29v27"/>
+                <path class="sled-frame" d="M119 181 L148 157 L196 151 L226 161 L270 166 L327 184 L344 194 L321 201 L252 194 L219 211 L142 211 L113 199 Z"/>
+                <path class="sled-body" d="M127 179 L151 158 L194 154 L216 165 L260 169 L316 185 L332 192 L319 197 L255 190 L219 205 L145 205 L119 196 Z"/>
+                <path class="sled-trim" d="M144 194 L217 194 L248 182 L299 188 L315 192 L250 186 L216 201 L147 201 Z"/>
+                <path class="sled-seat" d="M150 161 Q164 145 193 147 L216 159 L205 166 L156 166 Z"/>
+                <path class="sled-glass" d="M215 163 L230 143 Q239 140 248 145 L257 169 Z"/>
+                <path class="sled-bar" d="M204 154 L218 137 L230 136 M216 138 L224 137"/>
+                <path class="sled-suspension" d="M286 184 L303 223 M304 184 L322 222"/>
+                <path class="sled-ski" d="M294 232 Q324 226 355 235 L373 240 Q345 238 321 242 L299 241 Z"/>
+                <path class="sled-ski" d="M122 229 Q146 222 173 229 L188 234 Q162 232 143 237 L126 236 Z"/>
+                <path class="sled-rider" d="M158 150 Q159 133 171 121 L186 115 Q198 118 207 131 L222 145 L215 153 L198 142 L190 159 Z"/>
+                <path class="sled-arm" d="M194 127 L213 137 L222 136"/>
+                <path class="sled-helmet" d="M164 121 Q164 103 181 101 Q196 102 197 116 L191 124 L173 126 Z"/>
+                <path class="sled-visor" d="M180 116 L197 116 L193 121 L179 121 Z"/>
+                <circle class="sled-light" cx="324" cy="188" r="4"/>
+              </g>
+            </defs>
+            <use href="#snowmobile" class="sled sled-back" transform="translate(8 60) scale(.72)"/>
+            <use href="#snowmobile" class="sled sled-front" transform="translate(285 25) scale(.88)"/>
+          </svg>
+          <div class="hero-sticker"><strong>Ride<br>together.</strong><span>↘</span></div>
+          <span class="art-label">45° 35' N &nbsp; 62° 40' W</span>
+        </div>
+      </div>
+
+      <section class="section how-section" aria-labelledby="how-title">
+        <div class="section-heading">
+          <p class="eyebrow">Good rides start here</p>
+          <h2 id="how-title">Three steps to your next adventure.</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon" aria-hidden="true">⌕</div><h3>Find your fit</h3><p>Browse local rides by region and choose a skill level that feels right.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon" aria-hidden="true">↗</div><h3>Meet your crew</h3><p>Check the route, meeting spot and who’s coming before you join.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon" aria-hidden="true">❄</div><h3>Ride together</h3><p>Show up ready, support your group and make the most of the trail.</p></article>
+        </div>
       </section>
 
-      <aside class="side-column">
-        <section class="form-panel" id="add-plant" aria-labelledby="form-heading">
-          <p class="section-kicker">Make room for one more</p>
-          <h2 id="form-heading">Add a plant</h2>
-          <form id="plant-form">
-            <label for="plant-name">Plant name</label>
-            <input id="plant-name" name="name" type="text" placeholder="e.g. Monstera" maxlength="50" required>
+      <section class="section pricing-section" aria-labelledby="pricing-title">
+        <div class="section-heading centered">
+          <p class="eyebrow">Simple by design</p>
+          <h2 id="pricing-title">More trail time. Less planning.</h2>
+          <p>Pick what fits. This prototype doesn’t take payments.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card"><span class="price-tag">FOR RIDERS</span><h3>Rider</h3><p class="price"><strong>Free</strong></p><p>Find rides, join a group and post your own plans.</p><a href="#find" class="text-link">Explore rides <span aria-hidden="true">↗</span></a></article>
+          <article class="price-card price-featured"><span class="price-tag">EXTRA PEACE OF MIND</span><h3>Sledpack Plus</h3><p class="price"><strong>$5.99</strong><span>/ month</span></p><p>Add check-in alerts to an emergency contact.</p><a href="#post" class="text-link">See the prototype <span aria-hidden="true">↗</span></a></article>
+          <article class="price-card"><span class="price-tag">FOR LOCAL STOPS</span><h3>Featured Stop</h3><p class="price"><strong>$49</strong><span>/ month</span></p><p>For lodges and gas stops that want to be stops on ride routes.</p><a href="#business" class="text-link">View sample dashboard <span aria-hidden="true">↗</span></a></article>
+        </div>
+        <p class="prototype-note">Sample pricing only. No subscriptions or payments are processed.</p>
+      </section>
+    </section>
 
-            <label for="watering-interval">Water every</label>
-            <div class="input-with-unit">
-              <input id="watering-interval" name="interval" type="number" min="1" max="60" value="7" required>
-              <span>days</span>
-            </div>
+    <section class="page" data-page="find" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">Pick a day. Find your people.</p>
+        <h1>Find a ride<span class="brand-period">.</span></h1>
+        <p>Local plans, clear skill levels, and room for one more.</p>
+      </div>
+      <div class="filter-bar">
+        <label>Region<select id="region-filter"><option value="">All regions</option></select></label>
+        <label>Skill level<select id="skill-filter"><option value="">All skill levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+        <span id="ride-count" class="result-count" aria-live="polite"></span>
+      </div>
+      <div id="ride-list" class="ride-grid" aria-live="polite"></div>
+      <p id="ride-empty" class="empty-state" hidden>No rides match those filters yet. Try another region or <a href="#post">post a ride</a>.</p>
+    </section>
 
-            <label for="last-watered">Last watered</label>
-            <input id="last-watered" name="lastWatered" type="date" required>
+    <section class="page" data-page="detail" hidden>
+      <div id="ride-detail"></div>
+    </section>
 
-            <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add to garden</button>
-          </form>
-        </section>
+    <section class="page" data-page="post" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">Make the first plan</p>
+        <h1>Post a ride<span class="brand-period">.</span></h1>
+        <p>Share the details and let your next crew find you.</p>
+      </div>
+      <form id="ride-form" class="ride-form">
+        <div class="form-header"><span class="form-symbol" aria-hidden="true">✳</span><div><h2>Your ride, your route</h2><p>Fields marked <span aria-hidden="true">*</span> are required.</p></div></div>
+        <div class="form-grid">
+          <label class="form-field full-field">Ride title <span aria-hidden="true">*</span><input name="title" type="text" maxlength="70" placeholder="e.g. Sunrise loop to the lookoff" required></label>
+          <label class="form-field">Region <span aria-hidden="true">*</span><select name="region" required><option value="">Choose a region</option></select></label>
+          <label class="form-field">Date <span aria-hidden="true">*</span><input name="date" type="date" min="2027-01-01" required></label>
+          <label class="form-field">Meeting point <span aria-hidden="true">*</span><input name="meetingPoint" type="text" maxlength="80" placeholder="A public meeting spot" required></label>
+          <label class="form-field">Distance (km) <span aria-hidden="true">*</span><input name="distance" type="number" min="1" max="500" step="1" placeholder="e.g. 48" required></label>
+          <label class="form-field">Skill level <span aria-hidden="true">*</span><select name="skill" required><option value="">Choose a level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+          <label class="form-field">Spots available <span aria-hidden="true">*</span><select name="spots" required><option value="">Choose spots</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+          <label class="form-field full-field">Stops along the way<input name="stops" type="text" maxlength="140" placeholder="Separate stops with commas (optional)"></label>
+          <label class="form-field full-field">Notes<textarea name="notes" rows="3" maxlength="400" placeholder="Anything riders should know? (optional)"></textarea></label>
+          <label class="form-field full-field">Rider nickname <span aria-hidden="true">*</span><input name="leader" type="text" maxlength="30" placeholder="Pick a nickname — not your real name" required><small>For privacy, please don’t use your real name.</small></label>
+        </div>
+        <button class="button button-primary form-submit" type="submit">Post this ride <span aria-hidden="true">↗</span></button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </section>
 
-        <section class="sponsor-panel" aria-label="Sample sponsored placement">
-          <span class="sponsor-label">Sponsored</span>
-          <div class="sponsor-art" aria-hidden="true"><span>&#10022;</span></div>
-          <h2>Good things grow here.</h2>
-          <p>A sample spot for a local nursery or plant-care partner.</p>
-          <p class="ad-note">Ad preview only. No advertiser or tracking is connected.</p>
-        </section>
-      </aside>
-    </div>
+    <section class="page" data-page="network" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">The more, the merrier</p>
+        <h1>Why bigger is better<span class="brand-period">.</span></h1>
+        <p>More local riders can mean more plans, more matches, and a better chance of finding your group.</p>
+      </div>
+      <section class="network-panel" aria-labelledby="network-title">
+        <div class="network-control">
+          <label for="rider-slider">Riders using Sledpack in your region <strong id="slider-value">200</strong></label>
+          <input id="rider-slider" type="range" min="10" max="600" value="200">
+          <div class="range-ends"><span>10 riders</span><span>600 riders</span></div>
+        </div>
+        <div class="network-results">
+          <h2 id="network-title">Your weekend, at a glance</h2>
+          <div class="metric-row"><div><strong id="posted-value">12</strong><span>rides posted per weekend</span></div><div class="bar-track"><span id="posted-bar" class="metric-bar"></span></div></div>
+          <div class="metric-row"><div><strong id="skill-value">4</strong><span>rides at your skill level</span></div><div class="bar-track"><span id="skill-bar" class="metric-bar metric-bar-light"></span></div></div>
+          <div class="metric-row"><div><strong id="chance-value">95%</strong><span>chance a ride fits this weekend</span></div><div class="bar-track"><span id="chance-bar" class="metric-bar metric-bar-gold"></span></div></div>
+          <div class="group-size"><span>Average group size</span><strong id="group-value">4.5 <small>riders</small></strong></div>
+          <p class="model-note">Illustrative estimates based on the assumptions shown, not a forecast.</p>
+        </div>
+      </section>
+      <section class="comparison-section">
+        <div class="section-heading"><p class="eyebrow">See the difference</p><h2>One region. Two possible weekends.</h2></div>
+        <div class="comparison-grid" id="comparison-cards"></div>
+      </section>
+      <section class="start-section"><div class="start-mark" aria-hidden="true">✳</div><div><p class="eyebrow">How we start</p><h2>Start with one club at a time.</h2><p>Local ride leaders post the first plans with their snowmobile club, so a new region has rides to discover from day one. Build a small, trusted crew; then grow together.</p></div></section>
+    </section>
+
+    <section class="page" data-page="business" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">Good trails bring people together</p>
+        <h1>For businesses<span class="brand-period">.</span></h1>
+        <p>A sample view of how a Featured Stop could help a local business understand visiting riders.</p>
+      </div>
+      <div class="dashboard-title"><div><span class="sample-pill">SAMPLE DATA</span><h2>Birch Hollow Lodge</h2><p>Featured Stop · North Shore</p></div><div class="dashboard-icon" aria-hidden="true">⌂</div></div>
+      <section class="dashboard-card chart-card" aria-labelledby="chart-title">
+        <div class="chart-heading"><div><p class="eyebrow">December — March</p><h3 id="chart-title">Sledpack riders who stopped here each week</h3></div><span class="chart-total"><strong id="chart-total">0</strong><small>sample riders</small></span></div>
+        <div id="weekly-chart" class="weekly-chart" role="img" aria-label="Sample column chart of weekly Sledpack riders at Birch Hollow Lodge from December through March"></div>
+        <p class="chart-legend">Week labels: D = December · J = January · F = February · M = March</p>
+      </section>
+      <div class="dashboard-grid">
+        <section class="dashboard-card"><p class="eyebrow">Most popular</p><h3>Busiest days</h3><ol id="busy-days" class="rank-list"></ol></section>
+        <section class="dashboard-card"><p class="eyebrow">Trail connections</p><h3>Top routes passing by</h3><ol id="top-routes" class="route-list"></ol></section>
+        <section class="dashboard-card group-card"><p class="eyebrow">On the trail</p><h3>Average group size</h3><p class="large-stat">4.6 <span>riders</span></p><p>per group stopping at Birch Hollow Lodge</p></section>
+      </div>
+      <p class="prototype-note">All figures and business details are fictional sample data for this student prototype.</p>
+    </section>
+
+    <div id="storage-notice" class="storage-notice" role="status" hidden></div>
   </main>
 
   <footer class="site-footer">
-    <span>Tut's Garden</span>
+    <a class="footer-brand" href="#home">Sledpack</a>
     <p>Student prototype for BSAD 281 at St. Francis Xavier University. Not a real company; all data is fictional.</p>
   </footer>
 
